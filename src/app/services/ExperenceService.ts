@@ -8,46 +8,46 @@ private experence:Experence[]=
 [
 
     //Analista de Modernización
-   {name:"Modernization Analyst", 
+   {name:"Analista de Modernización", 
     institute:"Prosumia",
-    description:"Design, implement, and optimize AI-powered conversational solutions, managing the full product lifecycle and bridging the gap between technical and business teams.",
+    description:"Diseño, implementación y optimización de soluciones conversacionales con IA, gestionando el ciclo de vida completo del producto y articulando a los equipos técnicos y de negocio.",
     img: "assets/img/prosumia_logo.jfif",
-    date:"April 2026 - Present ",
+    date:"Abril 2026 – Actualidad",
     },
 
     //Implementador
-   {name:"Chatbot Implementer", 
+   {name:"Implementador de chatbots", 
     institute:"Bleett",
-    description:"Architect and deploy conversational flows, leading full-lifecycle projects, technical documentation, and cross-functional alignment to drive scalable AI solutions.",
+    description:"Arquitectura y despliegue de flujos conversacionales, con liderazgo de proyectos de ciclo completo, documentación técnica y alineación entre equipos para impulsar soluciones de IA escalables.",
     img: "assets/img/bleett.jfif",
-    date:"March 2023 - April 2026 ",
+    date:"Marzo 2023 – Abril 2026",
     },
 
     //Profesor de Computación
     {
-        name:"Computer Science Teacher", 
+        name:"Docente de Computación", 
         institute:"Instituto San Antonio de Padua",
-        description:"I plan and teach classes to upper secondary level courses",
+        description:"Planificación y dictado de clases en cursos de los últimos años del secundario.",
         img: "assets/img/isap.jpg",
-        date:"July 2022 - March 2023 ", 
+        date:"Julio 2022 – Marzo 2023", 
         },
     
     //Produ
     {
-        name:"Support and Development Analytics", 
+        name:"Soporte y analítica de desarrollo", 
         institute:"Producteca",
-        description:"Support for users on the use and operation of the Producteca platform",
+        description:"Soporte a usuarios sobre el uso y el funcionamiento de la plataforma Producteca.",
         img: "assets/img/producteca.png",
-        date:"December 2021 - May 2022 ", 
+        date:"Diciembre 2021 – Mayo 2022", 
         },
 
     //El Pueblito 
     {
-        name:"Web designer - freelance", 
+        name:"Diseño web freelance", 
         institute:"El Pueblito, tu Tienda Saludable",
-        description:"Design and execution of an ecommerce with intuitive and user-friendly interaction. Developed with UX techniques",
+        description:"Diseño y ejecución de un e-commerce con una interacción intuitiva y amigable, desarrollado con técnicas de UX.",
         img: "assets/img/el pueblito.png",
-        date:"February 2021 - April 2021", 
+        date:"Febrero 2021 – Abril 2021", 
     },
     
 ];

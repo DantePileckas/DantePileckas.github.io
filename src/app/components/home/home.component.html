@@ -1,28 +1,122 @@
-<!-- home.component.html -->
-<section id="home">
-  <div class="section-inner">
+<!-- ───────────── Portada ───────────── -->
+<section class="portada" aria-labelledby="titulo-inicio">
+  <div class="contenedor">
 
-    <!-- Texto hero -->
-    <div class="hero-text">
-      <p class="hero-greeting">👋 Hello, i am</p>
-      <h1 class="hero-name">Dante<br><em>Pileckas.</em></h1>
-      <p class="hero-role">
-        Chatbot Architect, teacher &amp; systems analyst.<br>
-        Creating digital experiences with purpose and care.
-      </p>
-      <div class="btn-group">
-        <a routerLink="../proyects" class="btn btn-primary">View projects ↓</a>
-        <a routerLink="../contact"  class="btn btn-secondary">Get in touch</a>
+    <p class="portada__meta mono entra" style="--d: 0.05s">
+      <span>Portafolio</span>
+      <span>Buenos Aires · {{ anio }}</span>
+    </p>
+
+    <h1 id="titulo-inicio" class="portada__nombre">
+      <span class="portada__linea entra" style="--d: 0.15s">Dante</span>
+      <span class="portada__linea portada__linea--sangrada entra" style="--d: 0.3s"><em>Pileckas</em><span class="portada__punto">.</span></span>
+    </h1>
+
+    <div class="portada__cuerpo grilla">
+
+      <div class="portada__texto">
+        <p class="portada__bajada entra" style="--d: 0.55s">
+          Diseño conversaciones para pantallas y para escenarios.
+        </p>
+        <p class="portada__oficios mono entra" style="--d: 0.65s">
+          Chatbots · Sistemas · Teatro · Escritura
+        </p>
+        <p class="portada__accesos entra" style="--d: 0.75s">
+          <a class="enlace-flecha" routerLink="/proyectos">Ver proyectos <app-flecha></app-flecha></a>
+          <a class="enlace-flecha" routerLink="/sobre-mi">Conocerme <app-flecha></app-flecha></a>
+        </p>
       </div>
+
+      <!--
+        [REEMPLAZAR FOTO DE PORTADA]
+        Archivo:    /assets/img/dante_inicio.jpg  (para cambiarla, pisar ese archivo con el mismo nombre)
+        Proporción: vertical 4:5 (hoy 1200×1500 px, unos 150 kB). Si cambian las medidas, actualizar
+                    «width» y «height» del <img>.
+        Fondo:      la foto actual es de estudio con fondo oscuro y se muestra tal cual, dentro de un panel.
+                    Si se vuelve a usar una foto con fondo BLANCO PURO, activar en home.component.css
+                    la línea «mix-blend-mode: multiply» de «.portada__marco img» para fundirla con el panel.
+        Estilo:     ver «.portada__foto» y «.portada__marco» en home.component.css (color del panel: --foto-fondo).
+        También cambiar el texto alternativo («alt») para que describa la foto nueva.
+      -->
+      <figure class="portada__foto entra" style="--d: 0.45s">
+        <div class="portada__marco">
+          <img src="/assets/img/dante_inicio.jpg"
+               alt="Retrato de estudio de Dante Pileckas mirando a cámara, con un chaleco oscuro sobre una musculosa negra, sosteniendo las solapas con ambas manos, sobre fondo gris oscuro"
+               width="1200" height="1500" fetchpriority="high">
+        </div>
+        <figcaption class="mono">Dante Pileckas</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Índice: las tres dimensiones, siempre a la vista ───────────── -->
+<section class="indice" aria-labelledby="titulo-indice">
+  <div class="contenedor">
+
+    <div class="indice__cabecera grilla">
+      <p class="indice__etiqueta mono" appRevelar>Índice</p>
+      <h2 id="titulo-indice" class="indice__titulo" appRevelar="80">Tres territorios.</h2>
     </div>
 
-    <!-- Imagen -->
-    <div class="hero-image">
-      <img src="/assets/img/dante2_edicion.jpg" alt="Dante Pileckas" />
-      <!-- Si la imagen tiene fondo, usá remove.bg para recortarla
-           y queda perfecta sobre el fondo pastel. -->
-    </div>
+    <ol class="indice__lista">
+      <li class="fila" *ngFor="let c of categorias; trackBy: trackPorId" [appRevelar]="0">
+        <a class="fila__enlace grilla" routerLink="/proyectos" [queryParams]="{ categoria: c.id }">
+          <span class="fila__num mono">{{ c.numero }}</span>
+          <span class="fila__titulo">{{ c.titulo }}</span>
+          <span class="fila__texto">
+            <span class="fila__resumen">{{ c.resumen }}</span>
+            <span class="fila__disciplinas mono">{{ c.disciplinas.join(' · ') }}</span>
+          </span>
+          <app-flecha class="fila__flecha"></app-flecha>
+        </a>
+      </li>
+    </ol>
 
   </div>
 </section>
 
+<!-- ───────────── Manifiesto ───────────── -->
+<section class="manifiesto" aria-labelledby="titulo-manifiesto">
+  <div class="contenedor grilla">
+    <h2 id="titulo-manifiesto" class="solo-lectores">Una misma pregunta</h2>
+    <p class="manifiesto__texto" appRevelar>
+      Diseñar un chatbot y escribir una escena parten de la misma pregunta:
+      <em>¿quién habla, qué quiere y qué le responden?</em>
+    </p>
+    <p class="manifiesto__pie" appRevelar="120">
+      <a class="enlace-flecha" routerLink="/sobre-mi">Sobre mí <app-flecha></app-flecha></a>
+      <a class="enlace-flecha" routerLink="/trayectoria">Trayectoria <app-flecha></app-flecha></a>
+    </p>
+  </div>
+</section>
+
+<!-- ───────────── Cierre y contacto ───────────── -->
+<section class="cierre" aria-labelledby="titulo-cierre">
+  <div class="contenedor">
+
+    <p class="cierre__etiqueta mono" appRevelar>Contacto</p>
+    <h2 id="titulo-cierre" class="cierre__titulo" appRevelar="80">Conversemos<span class="cierre__punto">.</span></h2>
+    <p class="cierre__texto" appRevelar="140">
+      Abierto a nuevas oportunidades y colaboraciones. Para un proyecto, una pregunta o un saludo,
+      la bandeja de entrada está abierta.
+    </p>
+
+    <ul class="cierre__lista">
+      <li *ngFor="let c of contactos" appRevelar>
+        <a class="cierre__enlace grilla" [href]="c.url"
+           [attr.target]="c.externo ? '_blank' : null"
+           [attr.rel]="c.externo ? 'noopener noreferrer' : null">
+          <span class="cierre__rotulo mono">{{ c.etiqueta }}</span>
+          <span class="cierre__valor">
+            {{ c.valor }}
+            <span *ngIf="c.externo" class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          </span>
+          <app-flecha class="cierre__flecha" [tipo]="c.externo ? 'diagonal' : 'derecha'"></app-flecha>
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</section>

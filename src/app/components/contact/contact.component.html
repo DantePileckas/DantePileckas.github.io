@@ -1,48 +1,51 @@
 <!-- contact.component.html -->
-<section id="contact">
+<section id="contacto">
   <div class="section-inner">
 
-    <p class="section-tag reveal">Let's talk</p>
-    <h2 class="section-title reveal">Get in touch</h2>
+    <p class="section-tag" appRevelar>Hablemos</p>
+    <h1 class="section-title" appRevelar>Escribime</h1>
 
-    <p class="contact-intro reveal">
-      I'm currently open to new opportunities and collaborations.<br>
-      Whether it's a project, a question or just a hello — my inbox is always open.
+    <p class="contact-intro" appRevelar>
+      Estoy abierto a nuevas oportunidades y colaboraciones.<br>
+      Para un proyecto, una consulta o simplemente un saludo, mi bandeja de entrada siempre está abierta.
     </p>
 
-    <div class="contact-grid reveal">
+    <div class="contact-grid" appRevelar>
 
       <!-- GitHub -->
-      <div class="contact-card" (click)="Git()">
-        <div class="contact-icon">🐙</div>
-        <h4>GitHub</h4>
-        <p>DantePileckas</p>
+      <a class="contact-card" [href]="github.url" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon" aria-hidden="true">🐙</div>
+        <h2>GitHub</h2>
+        <p>{{ github.valor }}</p>
+        <span class="solo-lectores">(se abre en una pestaña nueva)</span>
         <div class="contact-accent" style="background: #333;"></div>
-      </div>
+      </a>
 
       <!-- LinkedIn -->
-      <div class="contact-card" (click)="Linkedin()">
-        <div class="contact-icon">💼</div>
-        <h4>LinkedIn</h4>
-        <p>Dante Pileckas</p>
+      <a class="contact-card" [href]="linkedin.url" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon" aria-hidden="true">💼</div>
+        <h2>LinkedIn</h2>
+        <p>{{ linkedin.valor }}</p>
+        <span class="solo-lectores">(se abre en una pestaña nueva)</span>
         <div class="contact-accent" style="background: #0A66C2;"></div>
-      </div>
+      </a>
 
       <!-- Behance -->
-      <div class="contact-card" (click)="Behance()">
-        <div class="contact-icon">🎨</div>
-        <h4>Behance</h4>
-        <p>Dante Pileckas</p>
+      <a class="contact-card" [href]="behance.url" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon" aria-hidden="true">🎨</div>
+        <h2>Behance</h2>
+        <p>{{ behance.valor }}</p>
+        <span class="solo-lectores">(se abre en una pestaña nueva)</span>
         <div class="contact-accent" style="background: #1769FF;"></div>
-      </div>
+      </a>
 
-      <!-- Email -->
-      <div class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <h4>Email</h4>
-        <p>pileckas33@gmail.com</p>
+      <!-- Correo -->
+      <a class="contact-card" [href]="correo.url">
+        <div class="contact-icon" aria-hidden="true">✉️</div>
+        <h2>Correo</h2>
+        <p>{{ correo.valor }}</p>
         <div class="contact-accent" style="background: var(--accent);"></div>
-      </div>
+      </a>
 
     </div>
   </div>

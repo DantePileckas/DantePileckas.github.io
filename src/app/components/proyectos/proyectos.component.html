@@ -1,0 +1,135 @@
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    <p class="mono cabecera-pagina__etiqueta entra" style="--d: 0.05s">Proyectos</p>
+    <h1 class="cabecera-pagina__titulo entra" style="--d: 0.15s">Lo que construí, <em>escribí</em> y actué.</h1>
+
+    <nav class="filtros entra" style="--d: 0.3s" aria-label="Filtrar proyectos por categoría">
+      <ul>
+        <li>
+          <a routerLink="/proyectos" class="filtro mono" [class.filtro--activo]="!activa"
+             [attr.aria-current]="!activa ? 'page' : null">
+            Todos
+          </a>
+        </li>
+        <li *ngFor="let c of categorias; trackBy: trackPorId">
+          <a routerLink="/proyectos" [queryParams]="{ categoria: c.id }" class="filtro mono"
+             [class.filtro--activo]="activa === c.id"
+             [attr.aria-current]="activa === c.id ? 'page' : null">
+            {{ c.titulo }} <span class="filtro__cantidad">{{ cantidad(c.id) }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<section *ngFor="let c of visibles; trackBy: trackPorId" class="categoria" [attr.aria-labelledby]="'cat-' + c.id">
+  <div class="contenedor">
+
+    <header class="categoria__cabecera grilla" appRevelar>
+      <p class="categoria__num mono">{{ c.numero }}</p>
+      <h2 [id]="'cat-' + c.id" class="categoria__titulo">{{ c.titulo }}</h2>
+      <p class="categoria__resumen">{{ c.resumen }}</p>
+    </header>
+
+    <!-- ═══ Tecnología: proyecto destacado a gran formato ═══ -->
+    <ng-container *ngIf="c.id === 'tecnologia'">
+      <a *ngFor="let p of destacados(c.id); trackBy: trackPorId" class="destacado grilla"
+         [class.destacado--texto]="!p.portada" [routerLink]="['/proyectos', p.slug]" appRevelar>
+        <figure class="destacado__imagen" *ngIf="p.portada">
+          <img [src]="p.portada.src" [alt]="p.portada.alt" [attr.width]="p.portada.ancho"
+               [attr.height]="p.portada.alto" loading="lazy">
+        </figure>
+        <div class="destacado__texto">
+          <p class="mono destacado__herramientas">{{ p.herramientas.join(' · ') }}</p>
+          <h3 class="destacado__titulo">{{ p.titulo }}</h3>
+          <p class="mono destacado__subtitulo" *ngIf="p.subtitulo">{{ p.subtitulo }}</p>
+          <p class="destacado__resumen">{{ p.resumen }}</p>
+          <span class="enlace-flecha">Ver el proyecto <app-flecha></app-flecha></span>
+        </div>
+      </a>
+
+      <!-- Bloque transversal: cómo trabajo hoy -->
+      <section class="enfoque grilla" aria-labelledby="titulo-enfoque" appRevelar>
+        <div class="enfoque__intro">
+          <h3 id="titulo-enfoque" class="enfoque__titulo">{{ enfoque.titulo }}</h3>
+          <p class="enfoque__bajada">{{ enfoque.bajada }}</p>
+        </div>
+        <div class="enfoque__cuerpo">
+          <p class="enfoque__parrafo" *ngFor="let t of enfoque.presentacion">{{ t }}</p>
+
+          <h4 class="enfoque__ejes-titulo mono">{{ enfoque.tituloEjes }}</h4>
+          <ol class="enfoque__ejes">
+            <li *ngFor="let eje of enfoque.ejes; let n = index">
+              <span class="enfoque__num mono">0{{ n + 1 }}</span>
+              <div>
+                <h5 class="enfoque__eje-titulo">{{ eje.titulo }}</h5>
+                <p class="enfoque__eje-texto">{{ eje.texto }}</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Proyectos de práctica -->
+      <div class="estudio" *ngIf="estudio.length">
+        <div class="estudio__cabecera grilla" appRevelar>
+          <h3 class="estudio__titulo">Para estudiar y aprender</h3>
+          <p class="estudio__texto">
+            Proyectos que hice para practicar y afianzar Angular, TypeScript, React y otras herramientas.
+          </p>
+        </div>
+
+        <ul class="estudio__lista">
+          <li *ngFor="let p of estudio; trackBy: trackPorId" class="estudio__fila grilla" appRevelar>
+            <figure class="estudio__miniatura" *ngIf="p.portada">
+              <img [src]="p.portada.src" [alt]="p.portada.alt" [attr.width]="p.portada.ancho"
+                   [attr.height]="p.portada.alto" loading="lazy">
+            </figure>
+            <div class="estudio__info">
+              <h4 class="estudio__nombre">{{ p.titulo }}</h4>
+              <p class="estudio__descripcion">{{ p.resumen }}</p>
+            </div>
+            <p class="estudio__herramientas mono">{{ p.herramientas.join(' · ') }}</p>
+            <ul class="estudio__enlaces">
+              <li *ngFor="let e of p.enlaces">
+                <a class="enlace-flecha" [href]="e.url" target="_blank" rel="noopener noreferrer">
+                  {{ e.texto }} <app-flecha tipo="diagonal"></app-flecha>
+                  <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </ng-container>
+
+    <!-- ═══ Arte y escena: programa de mano ═══ -->
+    <ol class="programa" *ngIf="c.id === 'arte-y-escena'">
+      <li *ngFor="let p of destacados(c.id); trackBy: trackPorId" appRevelar>
+        <a class="programa__fila grilla" [routerLink]="['/proyectos', p.slug]">
+          <span class="programa__anio mono">{{ p.periodo || 'Teatro' }}</span>
+          <span class="programa__titulo">{{ p.titulo }}</span>
+          <span class="programa__roles mono">{{ p.roles.join(' · ') }}</span>
+          <app-flecha class="programa__flecha"></app-flecha>
+        </a>
+      </li>
+    </ol>
+
+    <!-- ═══ Exploraciones personales ═══ -->
+    <ul class="programa" *ngIf="c.id === 'exploraciones'">
+      <li *ngFor="let p of destacados(c.id); trackBy: trackPorId" appRevelar>
+        <a class="programa__fila grilla" [routerLink]="['/proyectos', p.slug]">
+          <span class="programa__anio mono">{{ p.periodo || '' }}</span>
+          <span class="programa__titulo">{{ p.titulo }}</span>
+          <span class="programa__roles mono">{{ p.roles.join(' · ') }}</span>
+          <app-flecha class="programa__flecha"></app-flecha>
+        </a>
+      </li>
+    </ul>
+    <p class="vacio" *ngIf="c.id === 'exploraciones' && !destacados(c.id).length">
+      {{ c.descripcion }}
+    </p>
+
+  </div>
+</section>

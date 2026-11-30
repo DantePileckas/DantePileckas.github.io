@@ -1,6 +1,7 @@
 /* about.component.css */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
 
+/* about.component.css */
 section {
   min-height: 100vh;
   padding: 120px 40px 80px;
@@ -17,10 +18,16 @@ section {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 80px;
-  align-items: center;
+  align-items: start;          /* imagen y texto arrancan alineados arriba */
 }
 
 /* ─── IMAGEN ─── */
+/* La foto queda fija debajo del menú mientras se lee el texto (solo en pantallas anchas) */
+.about-image {
+  position: sticky;
+  top: calc(var(--cabecera) + 24px);
+}
+
 .about-image img {
   width: 100%;
   border-radius: var(--radius-lg);
@@ -33,10 +40,10 @@ section {
 /* ─── BIO ─── */
 .about-bio p {
   font-size: 16px;
-  color: var(--text-muted);
+  color: var(--tinta);         /* más contraste */
   margin-bottom: 20px;
   line-height: 1.9;
-  font-weight: 300;
+  font-weight: 400;            /* peso regular: se lee mejor en Windows */
 }
 
 /* ─── LISTA DE DETALLES ─── */
@@ -45,7 +52,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 8px;
+  margin-top: 36px;
 }
 
 .about-details li {
@@ -97,6 +104,9 @@ section {
   .section-inner {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  .about-image {
+    position: static;
   }
   .about-image img {
     max-width: 300px;

@@ -6,9 +6,12 @@ import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
 import { AboutComponent } from './components/about/about.component';
 import { ExperenceComponent } from './components/experence/experence.component';
-import { ProyectsComponent } from './components/proyects/proyects.component';
+import { ProyectosComponent } from './components/proyectos/proyectos.component';
+import { ProyectoDetalleComponent } from './components/proyecto-detalle/proyecto-detalle.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { NavbarComponent } from './components/shared/navbar/navbar.component';
+import { FlechaComponent } from './components/shared/flecha/flecha.component';
+import { RevelarDirective } from './directives/revelar.directive';
 import { APP_ROUTING } from './app.routes';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -28,9 +31,12 @@ import { ExperenceService } from './services/ExperenceService';
     HomeComponent,
     AboutComponent,
     ExperenceComponent,
-    ProyectsComponent,
+    ProyectosComponent,
+    ProyectoDetalleComponent,
     ContactComponent,
     NavbarComponent,
+    FlechaComponent,
+    RevelarDirective,
     BirthDayPipe
   ],
   imports: [

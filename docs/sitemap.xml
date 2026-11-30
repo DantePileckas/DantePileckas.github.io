@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dantepileckas.github.io/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <image:image><image:loc>https://dantepileckas.github.io/assets/img/dante_inicio.jpg</image:loc><image:title>Retrato de Dante Pileckas</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/sobre-mi/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/trayectoria/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/contacto/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/portal-educativo/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <image:image><image:loc>https://dantepileckas.github.io/assets/img/foroIsap.jpg</image:loc><image:title>Pantalla de bienvenida del portal educativo del Instituto San Antonio de Padua, con el botón «Ver Cursos» y una ilustración de un estudiante con una notebook</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/bots-transaccionales/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/sala-de-desesperacion/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/tension-acumulada/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/terapia-espejo/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/cada-loco-con-su-puerta/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dantepileckas.github.io/proyectos/habia-una-vez/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+</urlset>

@@ -1,39 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { ENLACES_CONTACTO, EnlaceContacto } from 'src/app/data/enlaces';
 
 @Component({
   selector: 'app-contact',
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })
-export class ContactComponent implements OnInit {
+export class ContactComponent {
+  correo: EnlaceContacto = this.buscar('Correo');
+  linkedin: EnlaceContacto = this.buscar('LinkedIn');
+  behance: EnlaceContacto = this.buscar('Behance');
+  github: EnlaceContacto = this.buscar('GitHub');
 
-  constructor() { }
-
-  ngOnInit() {
-    setTimeout(() => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) e.target.classList.add('visible');
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    }, 100);
+  private buscar(etiqueta: string): EnlaceContacto {
+    return ENLACES_CONTACTO.find((e) => e.etiqueta === etiqueta) as EnlaceContacto;
   }
-
-  Linkedin(){
-    window.location.href='https://www.linkedin.com/in/dante-pileckas-4b503b210/';
-  }
-  Behance(){
-    window.location.href='https://www.behance.net/dantepileckas';
-  }
-  Wpp(){
-    window.location.href='https://wa.link/q8w2h0';
-  }
-  Git(){
-    window.location.href='https://github.com/DantePileckas';
-  }
-  
-
-
 }

@@ -1,53 +1,55 @@
 <!-- about.component.html -->
-<section id="aboute" class="aboute">
+<section id="sobre-mi" class="aboute">
   <div class="section-inner">
 
     <!-- Imagen -->
-    <div class="about-image reveal">
-      <img src="/assets/img/dante_sobremi.jpg" alt="Dante Pileckas" />
+    <div class="about-image" appRevelar>
+      <img src="/assets/img/dante_sobremi.jpg" alt="Retrato de Dante Pileckas" />
     </div>
 
-    <!-- Bio -->
-    <div class="about-bio reveal">
-      <p class="section-tag">About me</p>
-      <h2 class="section-title">Pileckas,<br>Dante G.</h2>
+    <!-- Biografía -->
+    <div class="about-bio" appRevelar>
+      <p class="section-tag">Sobre mí</p>
+      <h1 class="section-title">Pileckas,<br>Dante G.</h1>
       <div class="divider"></div>
 
       <p>
-      I'm Systems Analyst, Chatbot Architect & Educator. 🤖✨
+      Soy Analista de Sistemas y cuento con dos carreras de nivel superior completadas (ambas finalizadas). A lo largo de mi recorrido fui cruzando tecnología, comunicación, docencia y escena, lo que hoy me permite trabajar como profesional senior con inteligencia artificial en el cruce entre Project Management, Análisis Funcional y UX.
       </p>
       <p>
-      I build digital experiences at the intersection of human behavior and emerging tech. My work blends pedagogical insight, conversational AI architecture, and product design to turn technical complexity into seamless, human-centric conversations. 🚀💡
+      Vengo de construir soluciones desde distintos ángulos: programé plataformas educativas para el aula, diseñé e implementé flujos conversacionales y bots transaccionales para rubros como retail, agro, seguros y banca, y trabajé codo a codo con equipos de producto, desarrollo y QA. Ese recorrido —sumado a mi experiencia como docente y a mi trabajo en teatro independiente, escritura y producción— me dio una mirada muy atenta a cómo se comunican las personas, dónde aparecen las fricciones y cómo ordenar ideas complejas para que resulten simples.
       </p>
       <p>
-      My mission: Orchestrating visual communication and engineering to design products that don't just function—they resonate."
+      Hoy mi trabajo se enfoca en aplicaciones, portales, bots e inteligencia artificial, actuando como puente entre el cliente, el negocio y los equipos técnicos: relevo necesidades, defino requerimientos funcionales y técnicos, diseño flujos y experiencias, trabajo con prompts y modelos de IA, y acompaño la implementación hasta que el producto está listo para usarse.
+      </p>
+      <p>
+      Hacia adelante, quiero seguir profundizando mi desarrollo en roles de Producto, UX, Análisis Funcional o Gestión de Proyectos, y continuar ampliando mi formación en el campo pedagógico y de la comunicación, construyendo productos digitales útiles, claros y bien pensados.
       </p>
 
       <ul class="about-details">
         <li>
           <div class="detail-icon">📅</div>
           <div>
-            <strong>Birth</strong>
-            <!-- Usás tu pipe birthDay acá igual que antes -->
-            <span>{{ '2003/06/12' | birthDay }} years old &nbsp;·&nbsp; 12/06/2003</span>
+            <strong>Edad</strong>
+            <span>{{ '2003/06/12' | birthDay }} años</span>
           </div>
         </li>
         <li>
           <div class="detail-icon">📍</div>
           <div>
-            <strong>City</strong>
+            <strong>Ciudad</strong>
             <span>Capital Federal, Buenos Aires</span>
           </div>
         </li>
         <li>
           <div class="detail-icon">🎯</div>
           <div>
-            <strong>Hobbies</strong>
+            <strong>Intereses</strong>
             <div class="hobbies">
-              <span class="hobby-tag">🎭 Theatre</span>
-              <span class="hobby-tag">🌿 Plants</span>
-              <span class="hobby-tag">📚 Reading</span>
-              <span class="hobby-tag">📸 Photography</span>
+              <span class="hobby-tag">🎭 Teatro</span>
+              <span class="hobby-tag">🌿 Plantas</span>
+              <span class="hobby-tag">📚 Lectura</span>
+              <span class="hobby-tag">📸 Fotografía</span>
             </div>
           </div>
         </li>

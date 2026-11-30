@@ -3,48 +3,12 @@
   <div class="section-inner">
 
     <!-- Encabezado -->
-    <p class="section-tag reveal">My background</p>
-    <h2 class="section-title reveal">Education &amp; Experience</h2>
-
-    <!-- ── EDUCACIÓN (datos del servicio, igual que antes) ── -->
-    <h3 class="block-title reveal">Education</h3>
-    <div class="exp-grid reveal">
-      <div class="exp-card" *ngFor="let item of education">
-        <div class="exp-card-header">
-          <div class="exp-logo">
-            <img [src]="item.img" [alt]="item.institute" />
-          </div>
-          <div>
-            <h3>{{ item.name }}</h3>
-            <span class="inst">{{ item.institute }}</span>
-          </div>
-        </div>
-        <p>{{ item.description }}</p>
-        <span class="exp-date">{{ item.date }}</span>
-      </div>
-    </div>
-
-    <!-- ── CERTIFICACIONES ── -->
-    <h3 class="block-title reveal">Licenses &amp; Certifications</h3>
-    <div class="exp-grid reveal">
-      <div class="exp-card" *ngFor="let cert of certification">
-        <div class="exp-card-header">
-          <div class="exp-logo sky">
-            <img [src]="cert.img" [alt]="cert.institute" />
-          </div>
-          <div>
-            <h3>{{ cert.name }}</h3>
-            <span class="inst">{{ cert.institute }}</span>
-          </div>
-        </div>
-        <span class="exp-date">{{ cert.date }}</span>
-        <a [href]="cert.link" target="_blank" class="exp-link">See credential →</a>
-      </div>
-    </div>
+    <p class="section-tag" appRevelar>Mi recorrido</p>
+    <h1 class="section-title" appRevelar>Formación y experiencia</h1>
 
     <!-- ── EXPERIENCIA ── -->
-    <h3 class="block-title reveal">Work Experience</h3>
-    <div class="exp-grid reveal">
+    <h3 class="block-title" appRevelar>Experiencia laboral</h3>
+    <div class="exp-grid" appRevelar>
       <div class="exp-card" *ngFor="let exp of experence">
         <div class="exp-card-header">
           <div class="exp-logo peach">
@@ -60,12 +24,30 @@
       </div>
     </div>
 
+    <!-- ── EDUCACIÓN (datos del servicio, igual que antes) ── -->
+    <h3 class="block-title" appRevelar>Formación</h3>
+    <div class="exp-grid" appRevelar>
+      <div class="exp-card" *ngFor="let item of education">
+        <div class="exp-card-header">
+          <div class="exp-logo">
+            <img [src]="item.img" [alt]="item.institute" />
+          </div>
+          <div>
+            <h3>{{ item.name }}</h3>
+            <span class="inst">{{ item.institute }}</span>
+          </div>
+        </div>
+        <p>{{ item.description }}</p>
+        <span class="exp-date">{{ item.date }}</span>
+      </div>
+    </div>
+
     <!-- ── HABILIDADES TÉCNICAS ── -->
-    <h3 class="block-title reveal">Technical Skills</h3>
-    <div class="skills-grid reveal">
+    <h3 class="block-title" appRevelar>Habilidades técnicas</h3>
+    <div class="skills-grid" appRevelar>
 
       <div class="skill-card">
-        <div class="skill-cat">Conversational platforms</div>
+        <div class="skill-cat">Plataformas conversacionales</div>
         <div class="skill-tags">
           <span class="skill-tag">Botmaker</span>
           <span class="skill-tag">Liveperson</span>
@@ -86,7 +68,7 @@
       </div>
 
       <div class="skill-card">
-        <div class="skill-cat">UX Design</div>
+        <div class="skill-cat">Diseño UX</div>
         <div class="skill-tags">
           <span class="skill-tag">Figma</span>
           <span class="skill-tag">InVision</span>
@@ -103,7 +85,7 @@
       </div>
 
       <div class="skill-card">
-        <div class="skill-cat">Research</div>
+        <div class="skill-cat">Investigación</div>
         <div class="skill-tags">
           <span class="skill-tag">Miro</span>
           <span class="skill-tag">Typeform</span>
@@ -113,14 +95,32 @@
       </div>
 
       <div class="skill-card">
-        <div class="skill-cat">Others</div>
+        <div class="skill-cat">Otros</div>
         <div class="skill-tags">
           <span class="skill-tag">WordPress</span>
           <span class="skill-tag">Git</span>
-          <span class="skill-tag">Google Workspace</span>
         </div>
       </div>
 
     </div>
+
+    <!-- ── CERTIFICACIONES ── -->
+    <h3 class="block-title" appRevelar>Licencias y certificaciones</h3>
+    <div class="exp-grid" appRevelar>
+      <div class="exp-card" *ngFor="let cert of certification">
+        <div class="exp-card-header">
+          <div class="exp-logo sky">
+            <img [src]="cert.img" [alt]="cert.institute" />
+          </div>
+          <div>
+            <h3>{{ cert.name }}</h3>
+            <span class="inst">{{ cert.institute }}</span>
+          </div>
+        </div>
+        <span class="exp-date">{{ cert.date }}</span>
+        <a [href]="cert.link" target="_blank" rel="noopener noreferrer" class="exp-link">Ver credencial →<span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </div>
+
   </div>
 </section>
